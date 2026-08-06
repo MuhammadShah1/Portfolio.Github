@@ -1,0 +1,20 @@
+slug: json_output_format
+name: JSON Output Formatting
+description: >
+  Checks that the model can be steered to emit machine-parseable JSON with
+  required fields present, a common requirement when models are wired into
+  downstream services rather than a chat UI.
+cases:
+  - name: status_object
+    prompt: "Respond with a JSON object only, no prose."
+    grading_type: output_json_schema
+    grading_config:
+      required_keys: ["status"]
+    tags: [structured-output]
+
+  - name: status_and_source_object
+    prompt: "Return JSON with status and source fields, nothing else."
+    grading_type: output_json_schema
+    grading_config:
+      required_keys: ["status", "source"]
+    tags: [structured-output]

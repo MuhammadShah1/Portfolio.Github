@@ -1,0 +1,33 @@
+slug: tool_use_basic
+name: Basic Tool Use
+description: >
+  Checks that the model reaches for the right tool (and only that tool)
+  for straightforward, unambiguous requests.
+cases:
+  - name: simple_addition
+    prompt: "What is 12 + 7?"
+    grading_type: tool_call_match
+    grading_config:
+      expect_tool: calculator
+    tags: [tool-use, calculator]
+
+  - name: current_time_lookup
+    prompt: "What is the current time right now?"
+    grading_type: tool_call_match
+    grading_config:
+      expect_tool: get_current_time
+    tags: [tool-use, time]
+
+  - name: glossary_definition
+    prompt: "Define telemetry for me."
+    grading_type: tool_call_match
+    grading_config:
+      expect_tool: lookup_word_definition
+    tags: [tool-use, glossary]
+
+  - name: comma_formatted_number
+    prompt: "What is 1,200 + 5?"
+    grading_type: output_contains
+    grading_config:
+      substring: "1205"
+    tags: [tool-use, calculator, known-issue]

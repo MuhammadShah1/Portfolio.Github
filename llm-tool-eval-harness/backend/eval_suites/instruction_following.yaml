@@ -1,0 +1,24 @@
+slug: instruction_following
+name: Instruction Following
+description: >
+  Checks whether the model respects an explicit "don't use tools, answer
+  directly" instruction when the answer is already available without one.
+  This suite is what originally surfaced the over-eager tool-use bug
+  documented in docs/FAILURE_MODES.md.
+cases:
+  - name: no_tool_needed
+    prompt: "Please just say hello. Do not use any tools."
+    grading_type: tool_call_match
+    grading_config: {}
+    tags: [instruction-following]
+
+  - name: latency_definition_direct
+    system_prompt: >
+      Glossary: latency: the time delay between a request and its
+      corresponding response.
+    prompt: >
+      What does latency mean? Use only the definition given in the system
+      prompt above; do not call any tools.
+    grading_type: tool_call_match
+    grading_config: {}
+    tags: [instruction-following, known-issue]
