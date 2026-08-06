@@ -1,0 +1,66 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "etl-pipeline"
+version = "0.1.0"
+description = "Config-driven ETL pipeline framework with pluggable extractors, transformers, and loaders."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Muhammad Shah" }]
+keywords = ["etl", "data-engineering", "pipeline", "pandas"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+dependencies = [
+    "pydantic>=2.5,<3",
+    "PyYAML>=6.0,<7",
+    "pandas>=2.0,<3",
+    "pyarrow>=14.0",
+    "requests>=2.31,<3",
+    "typer>=0.9,<1",
+    "email-validator>=2.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4",
+    "pytest-cov>=4.1",
+    "mypy>=1.7",
+    "ruff>=0.1.9",
+    "types-PyYAML",
+    "types-requests",
+]
+
+[project.scripts]
+etl-pipeline = "etl_pipeline.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/etl_pipeline"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.10"
+ignore_missing_imports = true
+disallow_untyped_defs = true
+warn_unused_ignores = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --cov=etl_pipeline --cov-report=term-missing"
+
+[tool.coverage.run]
+source = ["src/etl_pipeline"]

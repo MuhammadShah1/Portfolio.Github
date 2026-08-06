@@ -1,0 +1,11 @@
+order_id,product,quantity,unit_price,order_date,currency,customer_email
+1001,Wireless Mouse,3,19.99,2026-01-05,usd,alice@example.com
+1002,Mechanical Keyboard,1,89.50,2026-01-05,USD,bob@example.com
+1001,Wireless Mouse,3,19.99,2026-01-05,usd,alice@example.com
+1003,USB-C Hub,2,24.00,2026-01-06,usd,
+1004,Monitor Stand,0,35.00,2026-01-06,USD,carol@example.com
+1006,Laptop Sleeve,4,15.25,not-a-date,USD,dave@example.com
+1007,Desk Lamp,2,,2026-01-07,USD,erin@example.com
+1008,Webcam 1080p,1,45.00,2026-01-08,usd,frank@example.com
+1009,Noise Cancelling Headphones,2,129.99,2026-01-08,usd,invalid-email
+1010,Ergonomic Chair,1,220.00,2026-01-09,usd,grace@example.com

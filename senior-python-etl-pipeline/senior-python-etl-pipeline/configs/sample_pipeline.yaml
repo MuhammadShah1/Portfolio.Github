@@ -1,0 +1,44 @@
+# Sample pipeline: cleans a raw sales CSV export, validates every row
+# against the SalesRecord schema, and loads the result into SQLite + Parquet.
+# Run with: etl-pipeline run --config configs/sample_pipeline.yaml
+name: daily_sales_pipeline
+
+extractor:
+  type: csv
+  params:
+    path: data/sample/sales_sample.csv
+
+transformers:
+  - type: trim_whitespace
+
+  - type: nullify_empty
+    params:
+      fields: [customer_email]
+
+  - type: type_coercion
+    params:
+      int_fields: [quantity]
+      float_fields: [unit_price]
+      date_field: order_date
+      date_format: "%Y-%m-%d"
+
+  - type: deduplicate
+    params:
+      key_field: order_id
+
+  - type: derived_fields
+
+  - type: validate
+
+quarantine:
+  path: output/quarantine.csv
+
+loaders:
+  - type: sqlite
+    params:
+      db_path: output/sales.db
+      table: sales
+
+  - type: parquet
+    params:
+      path: output/sales.parquet
